@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Honda CBR - Premium Motorcycle Store</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #E76F51;
+            --secondary-color: #264653;
+            --light-bg: #F8F9FA;
+            --text-dark: #212529;
+            --text-light: #6C757D;
+            --border-color: #DEE2E6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #1a3546 100%);
+            padding-top: 70px;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: rgba(38, 70, 83, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: #d45c40;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 111, 81, 0.3);
+        }
+        
+        .btn-outline-custom {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-custom:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero-content {
+            padding: 4rem 0;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+        
+        /* Feature Bikes */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .section-subtitle {
+            color: var(--text-light);
+            margin-bottom: 3rem;
+        }
+        
+        .feature-bike {
+            transition: all 0.3s ease;
+            padding: 2rem;
+        }
+        
+        .feature-bike:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-bike.grayscale {
+            filter: grayscale(100%);
+            opacity: 0.7;
+        }
+        
+        .feature-bike.grayscale:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-img-top {
+            height: 220px;
+            object-fit: contain;
+            padding: 2rem;
+            background-color: var(--light-bg);
+        }
+        
+        /* Testimonials */
+        .testimonial-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .star-rating {
+            color: #FFC107;
+            font-size: 1.2rem;
+        }
+        
+        /* FAQ */
+        .accordion-button {
+            font-weight: 600;
+            padding: 1.25rem 1.5rem;
+            border: 1px solid var(--border-color);
+            margin-bottom: 0.5rem;
+            border-radius: 8px !important;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(231, 111, 81, 0.1);
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        /* About Section */
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), #f4a261);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        /* Contact Form */
+        .form-control {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(231, 111, 81, 0.25);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-content {
+                text-align: center;
+                padding: 2rem 0;
+            }
+            
+            .navbar-nav {
+                text-align: center;
+                padding: 1rem 0;
+            }
+            
+            .nav-link {
+                margin: 0.5rem 0;
+            }
+        }
+        
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">
+                <i class="bi bi-bicycle me-2"></i>Honda CBR
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#shop">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#news">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="bi bi-person me-1"></i>Login
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home">
+        <div class="container">
+            <div class="row align-items-center hero-content fade-in">
+                <div class="col-lg-6">
+                    <span class="badge bg-light text-dark mb-3 p-2">Computer-controlled digital transistorized with electronic advance</span>
+                    <h1 class="hero-title text-white">Honda CBR 300R</h1>
+                    <p class="hero-subtitle">
+                        Experience the perfect blend of sportbike design and Grand Prix stylings. 
+                        The 2021 Honda CBR300R offers an exhilarating ride with its lightweight 
+                        frame and responsive handling, making every journey unforgettable.
+                    </p>
+                    <button class="btn btn-primary-custom btn-lg" data-bs-toggle="modal" data-bs-target="#purchaseModal">
+                        <i class="bi bi-cart3 me-2"></i>Purchase Now
+                    </button>
+                </div>
+                <div class="col-lg-6 slide-up">
+                    <img src="images/header-bike.png" alt="Honda CBR 300R" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Bikes -->
+    <section id="shop" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Featured <span class="text-primary-custom">Bikes</span></h2>
+                <p class="section-subtitle">Explore our premium collection of high-performance motorcycles</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-bike grayscale text-center">
+                        <img src="images/feature-bike.jpg" alt="Bike Model 1" class="img-fluid">
+                        <h4 class="mt-4">Sport Edition</h4>
+                        <p class="text-muted">Starting from $4,299</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-bike text-center">
+                        <img src="images/feature-bike.jpg" alt="Bike Model 2" class="img-fluid">
+                        <h4 class="mt-4">Adventure Pro</h4>
+                        <p class="text-muted">Starting from $5,499</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-bike grayscale text-center">
+                        <img src="images/feature-bike.jpg" alt="Bike Model 3" class="img-fluid">
+                        <h4 class="mt-4">Urban Rider</h4>
+                        <p class="text-muted">Starting from $3,999</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News -->
+    <section id="news" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Latest <span class="text-primary-custom">News</span></h2>
+                <p class="section-subtitle">Stay updated with motorcycle trends and innovations</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="images/bike-1.png" class="card-img-top" alt="Ducati XDIAVEL S-73">
+                        <div class="card-body">
+                            <h5 class="card-title">Ducati XDIAVEL S-73</h5>
+                            <p class="card-text text-muted">
+                                Experience the perfect fusion of cruiser comfort and sports bike performance 
+                                with the renewed XDiavel series.
+                            </p>
+                            <a href="#" class="btn btn-outline-custom">Read More</a>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <small class="text-muted"><i class="bi bi-clock me-1"></i>2 days ago</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="images/bike-2.png" class="card-img-top" alt="Motorcycles & Scooters">
+                        <div class="card-body">
+                            <h5 class="card-title">2023 Motorcycle Trends</h5>
+                            <p class="card-text text-muted">
+                                Discover the latest innovations in motorcycle technology and design trends 
+                                shaping the future of riding.
+                            </p>
+                            <a href="#" class="btn btn-outline-custom">Read More</a>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <small class="text-muted"><i class="bi bi-clock me-1"></i>1 week ago</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="images/bike-3.png" class="card-img-top" alt="2021 Honda CBR500R">
+                        <div class="card-body">
+                            <h5 class="card-title">Honda CBR500R Review</h5>
+                            <p class="card-text text-muted">
+                                In-depth analysis of why the Honda CBR500R continues to be one of the most 
+                                popular sport bikes on the market.
+                            </p>
+                            <a href="#" class="btn btn-outline-custom">Read More</a>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <small class="text-muted"><i class="bi bi-clock me-1"></i>3 weeks ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Happy <span class="text-primary-custom">Clients</span></h2>
+                <p class="section-subtitle">What our customers say about their experience</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4">
+                        <img src="images/user-1.png" alt="Client" class="testimonial-img rounded-circle mx-auto mb-3">
+                        <p class="card-text text-muted mb-4">
+                            "The Honda CBR 300R exceeded all my expectations. Perfect for city commuting 
+                            and weekend adventures. The service team was incredibly helpful!"
+                        </p>
+                        <div class="star-rating mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1">Alex Johnson</h6>
+                        <small class="text-muted">Software Engineer</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4">
+                        <img src="images/user-2.png" alt="Client" class="testimonial-img rounded-circle mx-auto mb-3">
+                        <p class="card-text text-muted mb-4">
+                            "As a daily commuter, I needed something reliable and fuel-efficient. 
+                            Found exactly what I was looking for. Excellent after-sales support!"
+                        </p>
+                        <div class="star-rating mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1">Sarah Williams</h6>
+                        <small class="text-muted">Marketing Manager</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4">
+                        <img src="images/user-3.png" alt="Client" class="testimonial-img rounded-circle mx-auto mb-3">
+                        <p class="card-text text-muted mb-4">
+                            "My first sports bike and couldn't be happier! The handling is superb, 
+                            and it's surprisingly comfortable for long rides. Highly recommended!"
+                        </p>
+                        <div class="star-rating mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1">Michael Chen</h6>
+                        <small class="text-muted">Graphic Designer</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Frequently Asked <span class="text-primary-custom">Questions</span></h2>
+                <p class="section-subtitle">Find answers to common questions about our motorcycles</p>
+            </div>
+            
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="images/faq.png" alt="FAQ Illustration" class="img-fluid">
+                </div>
+                <div class="col-lg-6">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item mb-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    What are the most important safety considerations when riding?
+                                </button>
+                            </h3>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Safety should always be your top priority. Always wear appropriate safety gear including 
+                                    helmet, gloves, and protective clothing. Follow all traffic rules, maintain safe distances, 
+                                    and ensure your bike is regularly serviced and in optimal condition.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item mb-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    How often should I service my motorcycle?
+                                </button>
+                            </h3>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Regular maintenance is crucial. We recommend:
+                                    <ul class="mt-2">
+                                        <li>Oil change every 3,000-5,000 miles</li>
+                                        <li>Chain lubrication every 500 miles</li>
+                                        <li>Full service every 6,000 miles</li>
+                                        <li>Brake inspection every 3,000 miles</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item mb-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    What warranty do you offer?
+                                </button>
+                            </h3>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    All new Honda motorcycles come with a 2-year unlimited mileage warranty. 
+                                    Extended warranty options are available. Our warranty covers manufacturing 
+                                    defects and includes roadside assistance for the warranty period.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item mb-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    Do you offer financing options?
+                                </button>
+                            </h3>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes! We offer flexible financing options with competitive interest rates. 
+                                    Choose from various payment plans with terms ranging from 12 to 60 months. 
+                                    Approval is typically within 24 hours, and we work with multiple lenders 
+                                    to find the best rates for you.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Get In <span class="text-primary-custom">Touch</span></h2>
+                <p class="section-subtitle">Have questions? We're here to help!</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card p-4">
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="subject">
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Message *</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom btn-lg w-100">
+                                        Send Message <i class="bi bi-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="row mt-5">
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="feature-icon mx-auto">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <h5>Visit Us</h5>
+                            <p class="text-muted">123 Motorcycle St<br>City, State 12345</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="feature-icon mx-auto">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <h5>Call Us</h5>
+                            <p class="text-muted">(123) 456-7890<br>Mon-Fri, 9AM-6PM</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="feature-icon mx-auto">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <h5>Email Us</h5>
+                            <p class="text-muted">info@hondacbr.com<br>24/7 Support</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mb-4 mb-lg-0">
+                    <h4 class="mb-4"><i class="bi bi-bicycle me-2"></i>Honda CBR</h4>
+                    <p class="text-light mb-4">
+                        Your trusted partner for premium motorcycles since 2020. 
+                        Experience the thrill of riding with our exceptional collection 
+                        and unparalleled customer service.
+                    </p>
+                    <div class="social-icons mb-4">
+                        <a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="me-3"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="me-3"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <div class="d-flex flex-wrap">
+                        <a href="#home" class="footer-link mb-2">Home</a>
+                        <a href="#shop" class="footer-link mb-2">Shop</a>
+                        <a href="#news" class="footer-link mb-2">News</a>
+                        <a href="#testimonials" class="footer-link mb-2">Reviews</a>
+                        <a href="#faq" class="footer-link mb-2">FAQs</a>
+                        <a href="#contact" class="footer-link mb-2">Contact</a>
+                        <a href="#" class="footer-link mb-2">Privacy Policy</a>
+                        <a href="#" class="footer-link mb-2">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2023 Honda CBR Store. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        <a href="#" class="footer-link me-3">Download App</a>
+                        <a href="#" class="footer-link">Get Updates</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login to Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100">
+                            <span class="spinner d-none"></span>
+                            Login
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#" class="text-decoration-none">Forgot password?</a>
+                        <p class="mt-2">Don't have an account? <a href="#" class="text-decoration-none">Sign up</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div class="modal fade" id="purchaseModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Purchase Honda CBR 300R</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="images/header-bike.png" alt="Honda CBR 300R" class="img-fluid rounded">
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Honda CBR 300R 2023</h4>
+                            <p class="text-muted">Starting from $4,299</p>
+                            <h5 class="mt-4">Features:</h5>
+                            <ul class="text-muted">
+                                <li>286cc liquid-cooled single-cylinder engine</li>
+                                <li>Anti-lock Braking System (ABS)</li>
+                                <li>LED headlight and taillight</li>
+                                <li>Digital instrument display</li>
+                                <li>Sportbike-inspired styling</li>
+                            </ul>
+                            <button class="btn btn-primary-custom w-100 mt-3">
+                                <i class="bi bi-cart3 me-2"></i>Add to Cart
+                            </button>
+                            <button class="btn btn-outline-custom w-100 mt-2">
+                                <i class="bi bi-cash-coin me-2"></i>Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Add your form submission logic here
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const spinner = this.querySelector('.spinner');
+            const submitBtn = this.querySelector('button[type="submit"]');
+            
+            // Show spinner
+            spinner.classList.remove('d-none');
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                spinner.classList.add('d-none');
+                submitBtn.disabled = false;
+                alert('Login successful!');
+                bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+            }, 1500);
+        });
+
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>
